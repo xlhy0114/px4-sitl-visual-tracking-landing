@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <model name="x500_mono_cam_down">
+    <enable_wind>true</enable_wind>
+    <include merge="true">
+      <uri>x500</uri>
+    </include>
+    <include merge="true">
+      <uri>model://mono_cam_down</uri>
+      <!-- base_link 在 z=0.24，相机安装在电池仓下方 z=0.14，俯仰 +pi/2 垂直向下，避开机腹与起落架遮挡 -->
+      <pose>0 0 0.14 0 1.57079632679 0</pose>
+    </include>
+    <joint name="CameraDownJoint" type="fixed">
+      <parent>base_link</parent>
+      <child>mono_cam_down/base_link</child>
+      <pose relative_to="base_link">0 0 -0.10 0 1.57079632679 0</pose>
+    </joint>
+
+    <!-- 50Hz 真值里程计插件：发布无人机精确三维真值位姿，供跟踪 RMSE/MAE 与降落精度统计 -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>x500_mono_cam_down</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/uav/odometry</odom_topic>
+      <dimensions>3</dimensions>
+    </plugin>
+  </model>
+</sdf>

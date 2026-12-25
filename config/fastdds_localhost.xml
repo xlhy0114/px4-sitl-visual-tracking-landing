@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  WSL2 镜像网络模式 + TUN 代理环境专用 Fast-DDS 配置：
+  在 WSL2 mirrored 模式下，127.0.0.1 会被内核 table 127 转发至 loopback0 导致 DDS 组播失效，
+  而 lo 网卡上的固定本机地址 10.255.255.254 走纯 Linux 内核回环：
+  1. 避开 Windows VPN/TUN 虚拟网卡 (198.18.0.1) 吞掉 DDS 组播包；
+  2. 免疫校园网 Wi-Fi 切换 / 断网 / IP 变动及同局域网其他 ROS 2 节点干扰；
+  3. 同时对 ROS 2 节点、ros_gz_bridge 和 Micro-XRCE-DDS-Agent 生效。
+  前提：需开启 lo 网卡 MULTICAST 标志 (已通过 wsl-lo-multicast.service 开机自启)。
+-->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>udp_wsl_lo</transport_id>
+      <type>UDPv4</type>
+      <interfaceWhiteList>
+        <address>10.255.255.254</address>
+      </interfaceWhiteList>
+    </transport_descriptor>
+  </transport_descriptors>
+
+  <participant profile_name="wsl2_localhost_profile" is_default_profile="true">
+    <rtps>
+      <userTransports>
+        <transport_id>udp_wsl_lo</transport_id>
+      </userTransports>
+      <useBuiltinTransports>false</useBuiltinTransports>
+    </rtps>
+  </participant>
+</profiles>

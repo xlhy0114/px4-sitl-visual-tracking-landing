@@ -1,0 +1,6 @@
+config_id,scenario,trials,SR_pct,track_rmse_m,track_rmse_std,track_mae_m,touchdown_err_m,ranging_rmse_m,infer_ms,ctrl_latency_ms,p95_latency_ms,max_tilt_deg,att_overshoot_pct,valid_ratio_pct,go_arounds,avg_sim_time_s
+A3_mov05_yolo11_p2,Nominal (No Wind/Noise),3,100.0,0.8295,0.1811,0.6884,0.1763,0.243,49.33,96.36,185.88,10.91,9.1,95.83,0,31.39
+C1_wind_steady3,Crosswind 3.0 m/s,2,100.0,0.5334,0.0071,0.4706,0.1662,0.2233,52.67,90.11,173.34,11.66,16.6,97.79,0,31.03
+C2_wind_gust5,Gust Wind 5.0 m/s,2,100.0,0.5863,0.0308,0.5088,0.1472,0.2464,56.21,96.44,184.52,11.88,18.8,97.18,0,32.65
+C3_visual_noise25,Visual Noise (s=25),2,100.0,0.7777,0.0924,0.6058,0.1261,0.8452,69.89,98.76,187.33,12.54,25.4,100.0,0,30.42
+C4_alt_noise035,Alt Noise (s=0.35m),2,100.0,0.5547,0.0945,0.4815,0.1926,0.2506,58.06,94.19,181.38,12.62,26.2,97.32,0,31.97

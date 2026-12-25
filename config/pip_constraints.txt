@@ -1,0 +1,2 @@
+# 强制锁定 NumPy < 2.0，防止破坏 ROS 2 Humble cv_bridge 的 C ABI
+numpy<2.0

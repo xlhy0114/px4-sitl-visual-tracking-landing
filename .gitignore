@@ -1,0 +1,45 @@
+# ============================================================
+# PX4 SITL UAV Visual Target Tracking & Autonomous Landing
+# .gitignore for lean, reproducible open-source Git repository
+# ============================================================
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# ROS 2 build artifacts (if built inside repo)
+build/
+install/
+log/
+
+# Local debug archives & video production scratch
+archive/
+video_work/
+*.mp4
+*.m4a
+*.mp3
+*.srt
+*.log
+
+# Large regenerable simulation dataset images/labels (regenerate via scripts/step6a_collect_and_clean_dataset.py)
+# Keep data.yaml, cleaning_report.json, and label_check_grid.png tracked!
+dataset/helipad_v1/images/
+dataset/helipad_v1/labels/
+
+# Raw 20Hz per-flight CSV logs (keep aggregated CSVs, Markdown tables, and HD figures tracked!)
+results/runs/
+
+# YOLO intermediate training checkpoints & batch preview plots (keep best.pt, results.csv, args.yaml!)
+runs/detect/*/weights/last.pt
+runs/detect/*/train_batch*.jpg
+runs/detect/*/val_batch*.jpg
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

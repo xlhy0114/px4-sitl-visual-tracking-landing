@@ -1,0 +1,5 @@
+config_id,scenario,trials,SR_pct,track_rmse_m,track_rmse_std,track_mae_m,touchdown_err_m,ranging_rmse_m,infer_ms,ctrl_latency_ms,p95_latency_ms,max_tilt_deg,att_overshoot_pct,valid_ratio_pct,go_arounds,avg_sim_time_s
+A1_static_yolo11_p2,Static: YOLO11n+BT,3,100.0,0.4339,0.0564,0.3384,0.0434,0.2459,44.98,96.91,189.42,11.65,16.5,97.3,0,30.59
+A2_static_yolov8_p2,Static: YOLOv8n+KCF,3,100.0,0.5932,0.0887,0.5205,0.096,0.2309,17.88,89.19,184.31,12.22,22.2,98.52,0,30.09
+A3_mov05_yolo11_p2,Circle 0.5: YOLO11n+BT,3,100.0,0.8295,0.1811,0.6884,0.1763,0.243,49.33,96.36,185.88,10.91,9.1,95.83,0,31.39
+A4_mov05_yolov8_p2,Circle 0.5: YOLOv8n+KCF,3,100.0,0.6361,0.1272,0.5472,0.1163,0.2401,21.54,87.64,171.67,11.12,11.2,98.08,0,31.41

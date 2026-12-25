@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <model name="ugv_landing_platform">
+    <static>false</static>
+    <link name="chassis">
+      <!-- 1.0m x 1.0m x 0.24m 低重心稳态无人车平台，顶面高度 z = 0.24m -->
+      <pose>0 0 0.12 0 0 0</pose>
+      <inertial>
+        <mass>80.0</mass>
+        <inertia>
+          <ixx>8.0</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>8.0</iyy>
+          <iyz>0</iyz>
+          <izz>13.0</izz>
+        </inertia>
+      </inertial>
+
+      <!-- 底层底盘碰撞体（零接地滑动摩擦，保证 VelocityControl 严格按设定速度 0.3/0.5/0.8 m/s 平滑运动） -->
+      <collision name="chassis_bottom_collision">
+        <pose>0 0 -0.005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.00 1.00 0.23</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.0</mu>
+              <mu2>0.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+
+      <!-- 顶层降落甲板碰撞体（高摩擦 mu=1.5，保证无人机触地时牢牢抓住移动平台不打滑） -->
+      <collision name="helipad_deck_collision">
+        <pose>0 0 0.115 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.00 1.00 0.01</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.5</mu>
+              <mu2>1.5</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+
+      <!-- 车体深灰机身 -->
+      <visual name="chassis_body_visual">
+        <pose>0 0 -0.015 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.98 0.98 0.21</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.20 0.24 1</ambient>
+          <diffuse>0.24 0.27 0.32 1</diffuse>
+          <specular>0.25 0.25 0.25 1</specular>
+        </material>
+      </visual>
+
+      <!-- 装饰性四轮可视化（增强无人车外观真实感） -->
+      <visual name="wheel_fl">
+        <pose>0.34 0.51 -0.04 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.08</radius><length>0.06</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material>
+      </visual>
+      <visual name="wheel_fr">
+        <pose>0.34 -0.51 -0.04 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.08</radius><length>0.06</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material>
+      </visual>
+      <visual name="wheel_rl">
+        <pose>-0.34 0.51 -0.04 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.08</radius><length>0.06</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material>
+      </visual>
+      <visual name="wheel_rr">
+        <pose>-0.34 -0.51 -0.04 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.08</radius><length>0.06</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material>
+      </visual>
+
+      <!-- 顶部 1.0m x 1.0m 高对比度视觉降落靶标板（位于 chassis 顶部 z = +0.121） -->
+      <visual name="helipad_top_visual">
+        <pose>0 0 0.121 0 0 0</pose>
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>1.00 1.00</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>0.9 0.9 0.9 1</ambient>
+          <diffuse>1.0 1.0 1.0 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://ugv_landing_platform/materials/textures/helipad_target.png</albedo_map>
+              <roughness>0.75</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+
+    <!-- 速度控制插件：通过 /ugv/cmd_vel 精确控制静置(0 m/s)或任意可调速移动轨迹 -->
+    <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+      <topic>/ugv/cmd_vel</topic>
+      <initial_linear>0 0 0</initial_linear>
+      <initial_angular>0 0 0</initial_angular>
+    </plugin>
+
+    <!-- 50Hz 真值里程计插件：发布 UGV 精确三维位姿与速度用于 RMSE/MAE/SR 定量统计 -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>ugv_landing_platform</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/ugv/odometry</odom_topic>
+      <dimensions>3</dimensions>
+    </plugin>
+  </model>
+</sdf>

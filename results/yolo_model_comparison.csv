@@ -1,0 +1,3 @@
+model,weights_path,params_M,size_MB,precision,recall,mAP50,mAP50_95,infer_mean_ms,infer_p95_ms,fps
+YOLO11n,/home/xlhy_uav/PX4_SITL_uav/runs/detect/yolo11n_helipad/weights/best.pt,2.605,5.24,0.9979,1.0,1.0,0.7372,17.66,27.1,56.6
+YOLOv8n,/home/xlhy_uav/PX4_SITL_uav/runs/detect/yolov8n_helipad/weights/best.pt,3.138,6.19,0.9985,1.0,1.0,0.8784,14.83,23.11,67.4

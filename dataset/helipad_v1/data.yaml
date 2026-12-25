@@ -1,0 +1,7 @@
+path: /home/xlhy_uav/PX4_SITL_uav/dataset/helipad_v1
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: helipad
